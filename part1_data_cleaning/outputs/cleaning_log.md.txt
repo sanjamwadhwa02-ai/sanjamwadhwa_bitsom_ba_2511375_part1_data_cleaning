@@ -1,0 +1,39 @@
+# Cleaning Log
+
+## Issues Found
+- Missing Region values
+- Missing Ship Mode values
+- Missing Discount values
+- Mixed date formats
+- Duplicate records
+- Invalid discount values
+- Ship dates earlier than order dates
+
+## Cleaning Actions Performed
+- Filled missing Region with "Unknown"
+- Filled missing Ship Mode with "Unknown"
+- Replaced missing Discount with 0
+- Standardized text fields
+- Added calculated columns
+- Flagged invalid records
+
+## Business Rules Applied
+- Missing Region → Unknown
+- Missing Ship Mode → Unknown
+- Missing Discount → 0
+- Negative discount → Invalid
+- Discount above allowed range → Invalid
+- Cancelled and failed payment orders excluded from completed sales summary
+- Refunded orders tracked separately
+
+## Assumptions
+- Blank discount treated as 0
+- Invalid dates flagged for review
+
+## Records Flagged
+- Records with invalid discount
+- Records with invalid shipping dates
+- Duplicate order IDs
+
+## Limitations
+- Some mixed date formats require manual verification.
